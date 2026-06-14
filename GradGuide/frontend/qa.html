@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q&A - GradGuide</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html"><span class="logo-icon">🎓</span> GradGuide</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link">Profile</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="logout()">Logout</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="qa-container">
+        <div class="qa-header">
+            <h1>Questions & Answers</h1>
+            <button class="btn btn-primary" onclick="openAskModal()">+ Ask Question</button>
+        </div>
+
+        <div class="qa-filters">
+            <input type="text" id="searchQuestions" placeholder="Search questions..." onkeyup="filterQuestions()">
+            <select id="sortBy" onchange="sortQuestions()">
+                <option value="recent">Most Recent</option>
+                <option value="views">Most Viewed</option>
+                <option value="answers">Most Answered</option>
+                <option value="helpful">Most Helpful</option>
+            </select>
+            <select id="filterTag" onchange="filterByTag()">
+                <option value="">All Tags</option>
+                <option value="career">Career</option>
+                <option value="interview">Interview</option>
+                <option value="placement">Placement</option>
+                <option value="internship">Internship</option>
+                <option value="academics">Academics</option>
+            </select>
+        </div>
+
+        <div class="qa-list" id="qaList"></div>
+
+        <div id="questionDetailModal" class="modal" style="display:none;">
+            <div class="modal-content-large">
+                <span class="close" onclick="closeQuestionModal()">&times;</span>
+                <div id="questionDetail"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ask Question Modal -->
+    <div id="askModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeAskModal()">&times;</span>
+            <h2>Ask a Question</h2>
+            <form id="askQuestionForm">
+                <div class="form-group">
+                    <label for="questionTitle">Title</label>
+                    <input type="text" id="questionTitle" placeholder="Brief title" required>
+                </div>
+                <div class="form-group">
+                    <label for="questionDescription">Description</label>
+                    <textarea id="questionDescription" rows="5" placeholder="Describe your question" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="questionTags">Tags</label>
+                    <input type="text" id="questionTags" placeholder="e.g., career, interview">
+                </div>
+                <button type="submit" class="btn btn-primary">Post Question</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

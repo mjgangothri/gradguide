@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - GradGuide</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html"><span class="logo-icon">🎓</span> GradGuide</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="logout()">Logout</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <aside class="admin-sidebar">
+            <h3>Admin Panel</h3>
+            <ul class="admin-menu">
+                <li><a href="#" onclick="loadAdminDashboard()">📊 Dashboard</a></li>
+                <li><a href="#" onclick="loadPendingAlumni()">✅ Approve Alumni</a></li>
+                <li><a href="#" onclick="loadReportedContent()">🚩 Reported Content</a></li>
+                <li><a href="#" onclick="loadAllUsers()">👥 Manage Users</a></li>
+                <li><a href="#" onclick="loadStatistics()">📈 Statistics</a></li>
+            </ul>
+        </aside>
+
+        <main class="admin-content">
+            <div id="adminDashboard" class="admin-section">
+                <h2>Admin Dashboard</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3 id="totalUsers">0</h3>
+                        <p>Total Users</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="pendingAlumni">0</h3>
+                        <p>Pending Alumni</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="reportedCount">0</h3>
+                        <p>Reported Content</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="totalQuestions">0</h3>
+                        <p>Total Questions</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="pendingAlumniSection" class="admin-section" style="display:none;">
+                <h2>Pending Alumni Verification</h2>
+                <div id="pendingAlumniList" class="list-section"></div>
+            </div>
+
+            <div id="reportedContentSection" class="admin-section" style="display:none;">
+                <h2>Reported Content</h2>
+                <div id="reportedList" class="list-section"></div>
+            </div>
+
+            <div id="usersManagementSection" class="admin-section" style="display:none;">
+                <h2>Manage Users</h2>
+                <div id="usersList" class="list-section"></div>
+            </div>
+
+            <div id="statisticsSection" class="admin-section" style="display:none;">
+                <h2>Platform Statistics</h2>
+                <div id="statsContent" class="stats-section"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

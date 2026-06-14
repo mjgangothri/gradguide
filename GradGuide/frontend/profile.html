@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - GradGuide</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html"><span class="logo-icon">🎓</span> GradGuide</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link">Profile</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="logout()">Logout</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="profile-avatar">👤</div>
+            <div class="profile-info">
+                <h1 id="profileName">User Name</h1>
+                <p id="profileRole">Role</p>
+            </div>
+        </div>
+
+        <div class="profile-content">
+            <div class="profile-section">
+                <h2>Edit Profile</h2>
+                <form id="profileForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bio">Bio</label>
+                        <textarea id="bio" name="bio" rows="4" placeholder="Tell us about yourself"></textarea>
+                    </div>
+                    <div id="studentProfile" style="display:none;">
+                        <div class="form-group">
+                            <label for="branch">Branch</label>
+                            <input type="text" id="branch" name="branch" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label for="year">Year</label>
+                            <input type="text" id="year" name="year" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label for="interests">Interests (comma separated)</label>
+                            <input type="text" id="interests" name="interests" placeholder="e.g., AI, Web Dev, Data Science">
+                        </div>
+                    </div>
+                    <div id="alumniProfile" style="display:none;">
+                        <div class="form-group">
+                            <label for="company">Current Company</label>
+                            <input type="text" id="company" name="company">
+                        </div>
+                        <div class="form-group">
+                            <label for="position">Position</label>
+                            <input type="text" id="position" name="position">
+                        </div>
+                        <div class="form-group">
+                            <label for="expertise">Expertise</label>
+                            <input type="text" id="expertise" name="expertise" placeholder="e.g., Full Stack Development">
+                        </div>
+                        <div class="form-group">
+                            <label for="availability">Availability for Mentorship</label>
+                            <select id="availability" name="availability">
+                                <option value="not-available">Not Available</option>
+                                <option value="limited">Limited (1-2 mentees)</option>
+                                <option value="moderate">Moderate (3-5 mentees)</option>
+                                <option value="open">Open to mentorship</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Profile</button>
+                </form>
+            </div>
+
+            <div class="profile-section">
+                <h2>Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3 id="questionsCount">0</h3>
+                        <p>Questions Asked</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="answersCount">0</h3>
+                        <p>Answers Provided</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="helpfulCount">0</h3>
+                        <p>Helpful Votes</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="mentorshipCount">0</h3>
+                        <p>Mentorships</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

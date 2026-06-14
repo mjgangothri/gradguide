@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - GradGuide</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html"><span class="logo-icon">🎓</span> GradGuide</a>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link">Profile</a>
+                </li>
+                <li class="nav-item">
+                    <a href="qa.html" class="nav-link">Q&A</a>
+                </li>
+                <li class="nav-item" id="adminLink" style="display:none;">
+                    <a href="admin.html" class="nav-link">Admin Panel</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="logout()">Logout</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="user-info">
+                <div class="avatar">👤</div>
+                <h3 id="userName">User Name</h3>
+                <p id="userRole">Role</p>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" onclick="loadFeed()">📰 Feed</a></li>
+                <li><a href="#" onclick="loadMyQuestions()">❓ My Questions</a></li>
+                <li id="myAnswersLink"><a href="#" onclick="loadMyAnswers()">✅ My Answers</a></li>
+                <li><a href="#" onclick="loadMentorships()">💼 Mentorships</a></li>
+                <li><a href="#" onclick="loadAlumni()">👥 Find Alumni</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search questions, alumni...">
+                <button onclick="search()" class="btn btn-sm btn-primary">Search</button>
+            </div>
+
+            <div id="feedContent" class="content-section">
+                <h2>Recent Questions</h2>
+                <div id="feedList" class="feed-list"></div>
+            </div>
+
+            <div id="myQuestionsContent" class="content-section" style="display:none;">
+                <div class="section-header">
+                    <h2>My Questions</h2>
+                    <button class="btn btn-sm btn-primary" onclick="openAskModal()">+ Ask Question</button>
+                </div>
+                <div id="myQuestionsList" class="questions-list"></div>
+            </div>
+
+            <div id="myAnswersContent" class="content-section" style="display:none;">
+                <h2>My Answers</h2>
+                <div id="myAnswersList" class="answers-list"></div>
+            </div>
+
+            <div id="mentorshipsContent" class="content-section" style="display:none;">
+                <h2>Mentorships</h2>
+                <div id="mentorshipList" class="mentorship-list"></div>
+            </div>
+
+            <div id="alumniContent" class="content-section" style="display:none;">
+                <h2>Find Alumni</h2>
+                <div class="filter-section">
+                    <input type="text" id="companyFilter" placeholder="Filter by company..." onchange="filterAlumni()">
+                    <input type="text" id="domainFilter" placeholder="Filter by domain..." onchange="filterAlumni()">
+                </div>
+                <div id="alumniList" class="alumni-list"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Ask Question Modal -->
+    <div id="askModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeAskModal()">&times;</span>
+            <h2>Ask a Question</h2>
+            <form id="askQuestionForm">
+                <div class="form-group">
+                    <label for="questionTitle">Title</label>
+                    <input type="text" id="questionTitle" placeholder="Brief title of your question" required>
+                </div>
+                <div class="form-group">
+                    <label for="questionDescription">Description</label>
+                    <textarea id="questionDescription" rows="5" placeholder="Describe your question in detail" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="questionTags">Tags (comma separated)</label>
+                    <input type="text" id="questionTags" placeholder="e.g., career, interview, placement">
+                </div>
+                <button type="submit" class="btn btn-primary">Post Question</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
